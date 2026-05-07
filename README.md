@@ -9,7 +9,7 @@
   <img src="chrome-extension/assets/claude_sleepy.png" width="120" alt="sleepy"/>
 </p>
 
-Unofficial fork of [Claudesona](https://github.com/vgel/claudesona) that swaps the original flower-headed Claudesona for chibi **Coco** from *Witch Hat Atelier* (とんがり帽子のアトリエ / *Tongari Bōshi no Atelier*) by **Kamome Shirahama**.
+Unofficial fork of [Claudesona](https://github.com/N8python/claudesona) that swaps the original flower-headed Claudesona for chibi **Coco** from *Witch Hat Atelier* (とんがり帽子のアトリエ / *Tongari Bōshi no Atelier*) by **Kamome Shirahama**.
 
 When Claude writes a tag like `<claude_happy />` on `claude.ai`, the extension renders it inline as the matching transparent PNG of Coco. Without the extension, the tags stay harmless plain text.
 
