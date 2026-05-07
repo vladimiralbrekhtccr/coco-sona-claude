@@ -1,0 +1,115 @@
+/* Coco theme — repaint claude.ai's orange brand accents to Witch Hat Atelier
+   cape-teal. Conservative scope: only colors that match Anthropic's brand
+   orange family are touched. Everything else is left alone. */
+
+:root {
+  --coco-teal: #4A8E9D;
+  --coco-teal-dark: #3D7682;
+  --coco-teal-tint: rgba(74, 142, 157, 0.15);
+  --coco-gold: #D9B85E;
+}
+
+/* ---------- SVG inline fills/strokes (the orange star, spinner, asterisk) ---------- */
+[fill="#CC785C" i],
+[fill="#C2745A" i],
+[fill="#D97757" i],
+[fill="#DA7756" i],
+[fill="#E97C50" i],
+[fill="#F0764A" i],
+[fill="#FF6A3E" i] {
+  fill: var(--coco-teal) !important;
+}
+
+[stroke="#CC785C" i],
+[stroke="#D97757" i],
+[stroke="#DA7756" i],
+[stroke="#E97C50" i] {
+  stroke: var(--coco-teal) !important;
+}
+
+/* ---------- Tailwind / utility-class style hooks (best guesses) ---------- */
+.bg-accent-main-000,
+.bg-accent-main-100,
+.bg-accent-main-200,
+.bg-accent-pro-100,
+.bg-accent-pro-200,
+.bg-orange-500,
+.bg-orange-600 {
+  background-color: var(--coco-teal) !important;
+}
+
+.text-accent-main-000,
+.text-accent-main-100,
+.text-accent-main-200,
+.text-accent-pro-100,
+.text-orange-500,
+.text-orange-600 {
+  color: var(--coco-teal) !important;
+}
+
+.border-accent-main-100,
+.border-accent-main-200,
+.border-orange-500 {
+  border-color: var(--coco-teal) !important;
+}
+
+/* Focus rings on inputs / buttons */
+.ring-accent-main-100,
+.ring-orange-500,
+.focus\:ring-accent-main-100:focus,
+.focus\:ring-orange-500:focus,
+.focus-visible\:ring-accent-main-100:focus-visible,
+.focus-visible\:ring-orange-500:focus-visible {
+  --tw-ring-color: var(--coco-teal) !important;
+}
+
+/* Hover states */
+.hover\:bg-accent-main-200:hover,
+.hover\:bg-orange-600:hover {
+  background-color: var(--coco-teal-dark) !important;
+}
+
+/* ---------- CSS variable overrides (covers theme tokens if claude.ai uses them) ---------- */
+:root,
+:host,
+html,
+body {
+  --accent-main-000: var(--coco-teal) !important;
+  --accent-main-100: var(--coco-teal) !important;
+  --accent-main-200: var(--coco-teal-dark) !important;
+  --accent-pro-100: var(--coco-teal) !important;
+}
+
+/* ---------- Soft Coco skin (cream background, teal sidebar accents) ---------- */
+
+/* Selection highlight everywhere — gentle teal */
+::selection {
+  background-color: var(--coco-teal-tint) !important;
+  color: inherit !important;
+}
+
+/* Scrollbar tint (Chromium) */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(74, 142, 157, 0.35) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(74, 142, 157, 0.55) !important;
+}
+
+/* Send-button family — cover Tailwind-likely names */
+button[aria-label*="Send" i],
+button[type="submit"]:not([disabled]),
+button[data-testid*="send" i] {
+  background-color: var(--coco-teal) !important;
+  color: #FFFFFF !important;
+}
+button[aria-label*="Send" i]:hover,
+button[type="submit"]:not([disabled]):hover,
+button[data-testid*="send" i]:hover {
+  background-color: var(--coco-teal-dark) !important;
+}
+button[aria-label*="Send" i] svg,
+button[type="submit"]:not([disabled]) svg {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+}
