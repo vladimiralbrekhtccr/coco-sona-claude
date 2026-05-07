@@ -103,7 +103,7 @@ The extension only runs on `https://claude.ai/*`. It does not collect, store, se
 ## Credits
 
 - **Coco** and *Witch Hat Atelier* — © **Kamome Shirahama** / Kōdansha. Please buy the manga; it's stunning.
-- **Original Claudesona extension** — by [thebes](https://github.com/vgel) ([vgel/claudesona](https://github.com/vgel/claudesona)), under CC0.
+- **Original Claudesona extension** — by [thebes](https://github.com/N8python) ([N8python/claudesona](https://github.com/N8python/claudesona)), under CC0.
 - **Chibi Coco renderings in this fork** — generated with image models from text prompts; see [`SKILL.md`](./SKILL.md) for the workflow.
 
 ## License
