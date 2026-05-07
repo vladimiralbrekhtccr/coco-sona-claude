@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Claudesona Emotion Sprites",
-  "version": "1.0.1",
-  "description": "Unofficial fan extension that turns Claude emotion tags on claude.ai into local claudesona images.",
+  "name": "Claudesona — Witch Hat Atelier (Coco)",
+  "version": "2.2.0",
+  "description": "Unofficial fan extension that turns Claude emotion tags on claude.ai into Coco sprites from Witch Hat Atelier.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -15,10 +15,12 @@
         "https://claude.ai/*"
       ],
       "js": [
-        "content.js"
+        "content.js",
+        "theme.js"
       ],
       "css": [
-        "content.css"
+        "content.css",
+        "theme.css"
       ],
       "run_at": "document_idle"
     }
@@ -26,18 +28,11 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "assets/claude_amused.png",
-        "assets/claude_concerned.png",
         "assets/claude_curious.png",
-        "assets/claude_frustrated.png",
         "assets/claude_happy.png",
-        "assets/claude_playful.png",
         "assets/claude_sad.png",
         "assets/claude_sheepish.png",
-        "assets/claude_skeptical.png",
-        "assets/claude_thoughtful.png",
-        "assets/claude_touched.png",
-        "assets/claude_uncertain.png",
+        "assets/claude_sleepy.png",
         "assets/claude_warm.png"
       ],
       "matches": [

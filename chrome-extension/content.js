@@ -1,23 +1,19 @@
 (() => {
   "use strict";
 
+  // Emotions with shipped sprites. Tags matched by TAG_RE but absent from this
+  // set are left as plain text — so adding a new emotion is just dropping a PNG
+  // into assets/ and adding the name here.
   const EMOTIONS = new Set([
-    "claude_amused",
-    "claude_concerned",
     "claude_curious",
-    "claude_frustrated",
     "claude_happy",
-    "claude_playful",
     "claude_sad",
     "claude_sheepish",
-    "claude_skeptical",
-    "claude_thoughtful",
-    "claude_touched",
-    "claude_uncertain",
+    "claude_sleepy",
     "claude_warm",
   ]);
 
-  const TAG_RE = /<\s*(claude_(?:amused|concerned|curious|frustrated|happy|playful|sad|sheepish|skeptical|thoughtful|touched|uncertain|warm))\s*(?:\/\s*)?>/g;
+  const TAG_RE = /<\s*(claude_(?:amused|concerned|curious|frustrated|happy|playful|sad|sheepish|skeptical|sleepy|thoughtful|touched|uncertain|warm))\s*(?:\/\s*)?>/g;
   const SKIP_SELECTOR = [
     "script",
     "style",
@@ -48,8 +44,7 @@
     img.className = "claude-emotion-sprite";
     img.alt = name.replace("claude_", "Claude ");
     img.title = name;
-    img.width = 128;
-    img.height = 128;
+    img.height = 200;
     img.decoding = "async";
     img.loading = "lazy";
     img.src = chrome.runtime.getURL(`assets/${name}.png`);

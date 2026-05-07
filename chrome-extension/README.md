@@ -1,21 +1,26 @@
-# Claudesona Emotion Sprites
+# Claudesona — Witch Hat Atelier (Coco)
 
 Unofficial local Chrome extension for `claude.ai`.
 
-When Claude renders one of these literal tags in normal page text, the extension replaces it with the matching 128x128 transparent PNG on its own line, such as `<claude_happy />`.
+When Claude renders one of these literal tags in normal page text, the extension replaces it with the matching transparent PNG of Coco from *Witch Hat Atelier*, in chibi style.
 
-- `<claude_amused />`
-- `<claude_concerned />`
+## Currently shipping
+
 - `<claude_curious />`
-- `<claude_frustrated />`
 - `<claude_happy />`
-- `<claude_playful />`
 - `<claude_sad />`
 - `<claude_sheepish />`
-- `<claude_skeptical />`
-- `<claude_thoughtful />`
-- `<claude_touched />`
-- `<claude_uncertain />`
+- `<claude_sleepy />` (sign-off / end-of-conversation — *not in the original Claudesona vocabulary*)
 - `<claude_warm />`
 
-It skips code blocks, form fields, scripts, styles, and contenteditable regions.
+More emotions are added over time. Tags from the original Claudesona vocabulary that don't yet have a Coco sprite stay as plain text — nothing breaks.
+
+## Also includes (light claude.ai theming)
+
+- Recolors Anthropic's brand-orange UI accents (the loading star, send button, focus rings) to Coco's cape teal — no other text or chrome is touched.
+- Renames the welcome bubble from "Hi, I'm Claude" to "Hi, I'm Coco".
+- Replaces the footer disclaimer with a randomly-picked thoughtful one-liner.
+
+## Skipped contexts
+
+It does not transform tags inside code blocks, form fields, scripts, styles, or contenteditable regions.
