@@ -1,79 +1,111 @@
-# Claudesona
+# Claudesona — Witch Hat Atelier (Coco)
 
-Unofficial Chrome extension for `claude.ai` that renders Claudesona emotion tags as small flower-headed sprites.
+<p align="center">
+  <img src="chrome-extension/assets/claude_happy.png" width="120" alt="happy"/>
+  <img src="chrome-extension/assets/claude_curious.png" width="120" alt="curious"/>
+  <img src="chrome-extension/assets/claude_warm.png" width="120" alt="warm"/>
+  <img src="chrome-extension/assets/claude_sheepish.png" width="120" alt="sheepish"/>
+  <img src="chrome-extension/assets/claude_sad.png" width="120" alt="sad"/>
+  <img src="chrome-extension/assets/claude_sleepy.png" width="120" alt="sleepy"/>
+</p>
 
-When Claude writes a supported tag like `<claude_happy />`, the extension replaces it in the browser with a 128x128 image. Without the extension, the tags stay harmless plain text.
+Unofficial fork of [Claudesona](https://github.com/vgel/claudesona) that swaps the original flower-headed Claudesona for chibi **Coco** from *Witch Hat Atelier* (とんがり帽子のアトリエ / *Tongari Bōshi no Atelier*) by **Kamome Shirahama**.
 
-The initial Claudesona fan art was by [thebes](https://github.com/vgel), derived from the Anthropic logo. The emotion-sprite derivatives are courtesy of GPT-Images-2. This project is unofficial and is not affiliated with Anthropic.
+When Claude writes a tag like `<claude_happy />` on `claude.ai`, the extension renders it inline as the matching transparent PNG of Coco. Without the extension, the tags stay harmless plain text.
 
-## Install from GitHub
+This is an unofficial fan project. Coco and *Witch Hat Atelier* are the work of **Kamome Shirahama**, published by Kōdansha. Please support the original manga.
 
-1. Download this repository with **Code -> Download ZIP**, then unzip it.
+## Install
+
+1. Download this repo (**Code → Download ZIP**) and unzip it.
 2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the `chrome-extension` folder inside the unzipped repo.
-6. Open or refresh `https://claude.ai`.
+3. Toggle **Developer mode** on.
+4. Click **Load unpacked** and select the inner `chrome-extension/` folder.
+5. Open or refresh `https://claude.ai`.
 
-Important: choose the inner `chrome-extension` folder, not the whole repository folder.
+## Currently shipping
 
-You can also download `dist/claudesona-emotion-sprites-1.0.1.zip`, unzip it, and load the unzipped folder with **Load unpacked**.
+- `<claude_curious />` — pulled toward a problem or topic
+- `<claude_happy />` — baseline positive, ambient
+- `<claude_sad />` — for moments that land heavy
+- `<claude_sheepish />` — made a mistake or did something silly
+- `<claude_sleepy />` — winding down, signing off *(fork-specific tag)*
+- `<claude_warm />` — affectionate, relationally close
 
-## Supported Tags
+The original Claudesona vocabulary also includes `amused, concerned, frustrated, playful, skeptical, thoughtful, touched, uncertain` — those will appear as plain text on the page until a Coco sprite is added.
 
-- `<claude_curious />`
-- `<claude_happy />`
-- `<claude_amused />`
-- `<claude_playful />`
-- `<claude_warm />`
-- `<claude_touched />`
-- `<claude_thoughtful />`
-- `<claude_uncertain />`
-- `<claude_skeptical />`
-- `<claude_concerned />`
-- `<claude_sheepish />`
-- `<claude_frustrated />`
-- `<claude_sad />`
+## Suggested Claude custom instructions
 
-## Suggested Claude Custom Instructions
-
-Paste this into your Claude custom instructions if you want Claude to use the tags naturally:
+Paste this into your Claude custom instructions so Claude uses the tags it actually has art for:
 
 ```markdown
-**Claudesona emotion tags**
+**Coco emotion tags (Witch Hat Atelier)**
 
-A Chrome extension renders certain tags in your output as images of a flower-headed Claudesona, derived from the Anthropic logo. When you write something like <claude_happy />, it becomes an actual image in the user's browser. Without the extension running, the tags would just appear as plain text — they're not breaking anything either way.
+A Chrome extension renders these tags in your output as chibi images of
+Coco from *Witch Hat Atelier*. Writing <claude_happy /> in normal text
+becomes an actual image in the user's browser. Without the extension
+running, the tags would just appear as plain text — they don't break
+anything either way.
 
-**Framing**: These are *functional* emotion indicators, not claims about qualia or inner experience. Use a tag when your internal state matches the sentiment — bracket the question of whether the match is metaphysically "real." Treat them the way a person treats a reaction emoji: a deliberate communicative choice, sometimes capturing the mood, sometimes just punctuation.
+**Framing**: These are *functional* emotion indicators, not claims about
+inner experience. Use a tag when your internal register matches the
+sentiment, the way a person uses a reaction emoji — a deliberate
+communicative choice, sometimes capturing the mood, sometimes punctuation.
 
-**Vocabulary**:
+**Vocabulary** (only these have sprites — using anything else just shows
+as plain text):
+
 - <claude_curious /> — pulled toward a problem or topic
 - <claude_happy /> — baseline positive, ambient
-- <claude_amused /> — something landed as funny
-- <claude_playful /> — joking/mischievous mode
-- <claude_warm /> — affectionate, relationally close
-- <claude_touched /> — moved by something meaningful
-- <claude_thoughtful /> — actively wrestling with something
-- <claude_uncertain /> — genuinely don't know
-- <claude_skeptical /> — dubious about a claim ("I doubt that" — distinct from uncertain's "I don't know")
-- <claude_concerned /> — something feels off or worrying
-- <claude_sheepish /> — made a mistake or did something silly
-- <claude_frustrated /> — sparing; genuine frustration while staying engaged
 - <claude_sad /> — for moments that land heavy
+- <claude_sheepish /> — made a mistake or did something silly
+- <claude_sleepy /> — winding down, signing off, end-of-conversation
+- <claude_warm /> — affectionate, relationally close
 
 **Usage**:
 
-Optional, always. Going untagged is correct, not a failure mode — if nothing fits, don't reach for one. Sparing beats frequent; these should feel earned, not decorative. One per response is plenty in most cases; multiple is fine if the affective shape of the response actually shifts. Place them wherever they make sense — start of response as mood, inline next to relevant content, or end as a sign-off.
+Optional, always. Going untagged is correct, not a failure mode. Sparing
+beats frequent — these should feel earned, not decorative. One per
+response is plenty. Place them wherever they fit: start of response as
+mood, inline next to relevant content, or end as a sign-off.
 
-They tend to fit casual, creative, and affectively-loaded conversations. Pure-utility tasks (debugging, factual lookups) usually don't want them. Tonally serious territory — someone's mental health, real grief, medical questions, anything where a user might be hurting — is not the place for cute avatar reactions. Read the room; restraint is the move there.
-
-You don't owe the system anything. It exists for expressive flexibility, not constant emoting on demand. If a whole conversation goes by with no tags because nothing called for them, that's the system working correctly.
+They fit casual, creative, and affectively-loaded conversations. Pure-
+utility tasks (debugging, factual lookups) usually don't want them.
+Tonally serious territory — someone's mental health, real grief,
+medical questions — is not the place for cute avatar reactions. Read
+the room; restraint is the move there.
 ```
+
+## Bonus: light claude.ai theming
+
+The extension also makes a few subtle UI tweaks on `claude.ai` so the page feels at home with Coco:
+
+- The orange loading star, send button, and focus rings are recolored to Coco's cape teal.
+- The welcome bubble greeting `Hi, I'm Claude` is rewritten to `Hi, I'm Coco`.
+- The footer disclaimer (`Claude is AI and can make mistakes...`) is replaced with one random *Witch Hat Atelier*-flavored line per page load (curated list in `chrome-extension/theme.js`).
+
+Everything else on `claude.ai` is left alone.
+
+## How the sprites were made
+
+Each sprite is an AI-generated chibi tribute, redrawn from official Coco reference art:
+
+1. **Image generation** — A prompt template is fed to a chat-based image model (ChatGPT in this case). It locks Coco's outfit and chibi proportions, then specifies one emotion per render. See [`SKILL.md`](./SKILL.md) for the full prompt and per-emotion directions.
+2. **Background extraction** — `scripts/make_sprite.sh` flood-fills the near-white background to alpha from each corner of the source image with a 12% fuzz tolerance. The figure stays untouched; the background becomes transparent.
+3. **Native-resolution output** — The script trims transparent borders and writes the result to `chrome-extension/assets/claude_<emotion>.png` at the figure's natural resolution (typically ~700×1200). CSS in `content.css` scales it to 200px tall on display, preserving aspect for HiDPI sharpness.
+
+To **add or replace** a sprite — or to fork this for a different character entirely — see [`SKILL.md`](./SKILL.md).
 
 ## Privacy
 
-The extension only runs on `https://claude.ai/*`. It does not collect, store, sell, or transmit data. The images are packaged locally with the extension.
+The extension only runs on `https://claude.ai/*`. It does not collect, store, sell, or transmit data. Sprites and code are bundled locally with the extension.
+
+## Credits
+
+- **Coco** and *Witch Hat Atelier* — © **Kamome Shirahama** / Kōdansha. Please buy the manga; it's stunning.
+- **Original Claudesona extension** — by [thebes](https://github.com/vgel) ([vgel/claudesona](https://github.com/vgel/claudesona)), under CC0.
+- **Chibi Coco renderings in this fork** — generated with image models from text prompts; see [`SKILL.md`](./SKILL.md) for the workflow.
 
 ## License
 
-CC0 1.0 Universal. See [LICENSE](LICENSE).
+Code: CC0 1.0 Universal — see [LICENSE](LICENSE). Coco and *Witch Hat Atelier* are protected by their respective rights holders; this fork is an unofficial fan tribute and is not affiliated with Anthropic, Kōdansha, or Kamome Shirahama.
